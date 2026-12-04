@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "pereval-demo": {
+      "url": "https://api.pereval.dating/mcp/demo"
+    }
+  }
+}
