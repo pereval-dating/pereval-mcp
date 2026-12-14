@@ -48,3 +48,5 @@ or open the [OpenAPI document](https://pereval.dating/openapi.yaml).
 
 This repository contains connection configurations and the
 [MCP Registry manifest](server.json) for the hosted demo.
+
+The partner API contract is [1.3.0](https://pereval.dating/openapi.yaml).
