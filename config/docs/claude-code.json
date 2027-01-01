@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pereval-docs": {
+      "type": "http",
+      "url": "https://pereval.dating/mcp/docs"
+    }
+  }
+}
