@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pereval-dating/pereval-docs",
+  "title": "Pereval API Documentation",
+  "description": "Search Pereval API guides, tools and errors in English, French, German or Russian without a key.",
+  "repository": {
+    "url": "https://github.com/pereval-dating/pereval-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://pereval.dating/en/docs/agent-kit/#mcp-docs",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pereval.dating/mcp/docs"
+    }
+  ]
+}

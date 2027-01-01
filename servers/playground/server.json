@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pereval-dating/pereval-playground",
+  "title": "Pereval Dating Playground",
+  "description": "Try filters, likes and scripted chats with fictional profiles in a 10-minute session. No key needed.",
+  "repository": {
+    "url": "https://github.com/pereval-dating/pereval-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://pereval.dating/en/docs/agent-kit/#mcp-playground",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.pereval.dating/mcp/playground"
+    }
+  ]
+}

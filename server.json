@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pereval-dating/pereval-mcp",
   "title": "Pereval Dating Network Demo",
-  "description": "Replay a synthetic cross-platform dating flow: feed, likes, match, message and partner event.",
+  "description": "Replay a read-only demo of cross-platform likes, a match and chat with fictional profiles. No key.",
   "repository": {
     "url": "https://github.com/pereval-dating/pereval-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://pereval.dating/en/docs/agent-kit/",
-  "version": "1.0.0",
+  "websiteUrl": "https://pereval.dating/en/docs/agent-kit/#try-the-demo-without-an-account",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
