@@ -1,38 +1,28 @@
-# Pereval Dating Network MCP Demo
+# Pereval Dating Network MCP servers
 
-Try the Pereval dating network from your MCP client. The
-`dating_flow_demo` tool replays how a synthetic profile appears in a feed,
-how reciprocal likes produce a match, and how a message reaches the other
-platform as a partner event. The demo is read-only and requires no account.
-
-| | |
-| --- | --- |
-| Endpoint | `https://api.pereval.dating/mcp/demo` |
-| Transport | Streamable HTTP |
-| Authentication | None |
-| Tool | `dating_flow_demo` with `{}` |
-| Demo registry manifest | [1.0.0](server.json) |
-| MCP protocol | Negotiated by the client and server, including `2026-07-28` |
-| Pereval network protocol | `2.0.0` in `serverInfo.version` |
-| Partner API | [2.5.0](https://pereval.dating/openapi.yaml), REST paths under `/v2` |
-
-The five steps and all fields in `examples` are fictional. In particular,
-`examples.capabilities.mode` describes a sample response. It cannot confirm
-the mode of your own connection.
+Connect to any of three public servers over Streamable HTTP. They work
+without an account or API key. Keep credentials and personal data out
+of requests. Each server has its own `tools/list`.
 
 ## Choose a server
 
-Each endpoint has its own `tools/list`. Connect only the ones you need.
-The demo configuration below enables the replay alone.
-
-| Goal | Streamable HTTP endpoint | Access |
+| Goal | Connection guide | Registry manifest |
 | --- | --- | --- |
-| Inspect a five-step transcript | `https://api.pereval.dating/mcp/demo` | Public, read-only |
-| Find an answer and its source | `https://pereval.dating/mcp/docs` | Public, read-only |
-| Try a conversation | `https://api.pereval.dating/mcp/playground` | Public, temporary fictional session |
-| Test or operate your integration | `https://api.pereval.dating/mcp` | Separate partner key and permissions |
+| Replay a five-step example | [Demo](#connect-to-the-demo) · `https://api.pereval.dating/mcp/demo` | [pereval-mcp](server.json) |
+| Find an API answer with a source link | [Documentation](#look-up-an-error-without-a-key) · `https://pereval.dating/mcp/docs` | [pereval-docs](servers/docs/server.json) |
+| Filter profiles, match and chat with fictional people | [Playground](#try-a-conversation-without-a-key) · `https://api.pereval.dating/mcp/playground` | [pereval-playground](servers/playground/server.json) |
+
+To test your own integration or work with real participants, use the
+[separate partner connection](#build-a-partner-integration) with a key.
+The public servers never access your platform or advance its test checklist.
 
 ## Connect to the demo
+
+The read-only `dating_flow_demo` tool accepts `{}`. It shows how a fictional
+profile appears in a feed, how reciprocal likes produce a match and how
+a message reaches the other platform as an event. All fields in `examples`
+are fictional. In particular, `examples.capabilities.mode` describes a sample
+response. Check your own connection separately.
 
 **Cursor.** Merge [config/cursor.json](config/cursor.json) into your project's
 `.cursor/mcp.json`, then open **Cursor Settings → Tools & MCP**.
@@ -60,6 +50,16 @@ To add just the documentation server, merge the relevant [Cursor](config/docs/cu
 [Claude Code](config/docs/claude-code.json) or [Codex](config/docs/codex.toml)
 configuration into your client. Leave authentication headers and URL parameters out.
 
+Choose the command for your client.
+
+```sh
+claude mcp add --transport http pereval-docs https://pereval.dating/mcp/docs
+```
+
+```sh
+codex mcp add pereval-docs --url https://pereval.dating/mcp/docs
+```
+
 Ask **“Use `search_docs` to find `action_unavailable` and link to the answer.”**
 The [search tool](https://pereval.dating/en/docs/agent-kit/#mcp-docs) takes
 `{"query":"action_unavailable","language":"en","limit":1}`. Use up to
@@ -74,6 +74,21 @@ a link to the [error entry](https://pereval.dating/en/docs/errors/#err-action-un
 It uses only the standard library and sends no credentials.
 
 ## Try a conversation without a key
+
+Merge the [Cursor](config/playground/cursor.json), [Claude Code](config/playground/claude-code.json)
+or [Codex](config/playground/codex.toml) configuration, or run the command for your client.
+
+```sh
+claude mcp add --transport http pereval-playground https://api.pereval.dating/mcp/playground
+```
+
+```sh
+codex mcp add pereval-playground --url https://api.pereval.dating/mcp/playground
+```
+
+Try **“Start a fictional session in English, find Ada in Berlin, like her profile
+and say hello if she likes me back. Show me the conversation and close the
+session. Keep the token private.”**
 
 For an interactive session follow the [playground walkthrough](https://pereval.dating/en/docs/agent-kit/#mcp-playground)
 or download and review [mcp-playground.py](https://pereval.dating/examples/mcp-playground.py)
@@ -126,5 +141,13 @@ Read the [AI Agent Integration Kit](https://pereval.dating/en/docs/agent-kit/),
 explore the [runnable examples](https://github.com/pereval-dating/pereval-examples),
 or open the [OpenAPI document](https://pereval.dating/openapi.yaml).
 
-This repository contains connection configurations and the
-[MCP Registry manifest](server.json) for the hosted demo.
+## Registry releases
+
+Each Git tag publishes one manifest. Use `vX.Y.Z` for the demo,
+`docs-vX.Y.Z` for documentation search and `playground-vX.Y.Z` for the
+playground. Each manifest has its own release version. The MCP handshake
+reports the running server's version in `serverInfo.version`. The client and
+server negotiate the MCP protocol version separately.
+
+Run `python3 tests/test_registry.py`
+with Python 3.8 or later to check the manifests and client configurations.

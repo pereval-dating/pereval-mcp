@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pereval-playground": {
+      "type": "http",
+      "url": "https://api.pereval.dating/mcp/playground"
+    }
+  }
+}
