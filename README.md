@@ -108,26 +108,33 @@ reply and two events, resets the session and closes it.
 
 ## Build a partner integration
 
-Get a test key through the
-[Pereval sandbox quickstart](https://pereval.dating/en/docs/quickstart/).
-Create a separate connection to `https://api.pereval.dating/mcp`.
-Configure `Authorization: Bearer <api_key>` in your client's secret settings.
-Keep keys out of prompts, tool arguments, checked-in files and logs. The
-agent does not need a spending key.
+These instructions require a server with dedicated MCP credentials. In the
+dashboard, select your test platform and issue a TEST MCP key. Use a separate
+connection to `https://api.pereval.dating/mcp`. Configure the client’s secret
+manager to send `Authorization: Bearer <mcp_key>` from `PEREVAL_MCP_KEY`.
+Use a different MCP key for LIVE. Keep API keys, spending credentials and
+webhook secrets in the application. Keep all keys out of prompts, tool
+arguments, source control and logs.
 
-1. Call `tools/list` on this connection to see the tools the key permits.
-2. Call `capabilities` with `{}`, or use `GET /v2/capabilities` over REST
-   with the same key. Check HTTP and JSON-RPC errors and the tool's
+1. Call `tools/list` on the partner server. Access depends on the environment,
+   the connection policy and the permissions of this key.
+2. Call `capabilities` with `{}`. Check HTTP and JSON-RPC errors and the tool’s
    `isError` flag even on HTTP 200.
 3. Before any test write, require `mode: sandbox` and `protocol_version: 2.0.0`.
-   Stop on errors, missing fields, an unknown mode or `live`.
-   Check publication separately with `GET /v2/members/{local_id}/status`
-   and wait for `visible: true` before using the feed.
+   Stop on errors, missing fields, an unknown mode or `live`. The application
+   checks `visible: true` on `GET /v2/members/{local_id}/status` with its
+   own REST key before discovery and verifies `404 not_found` after removal.
 
 The [partner catalog](https://pereval.dating/en/docs/mcp/) describes 48 tools
-across environments. Default test connections see 44 and default live
-connections see 28. Explicit policies can change that list. Check the actual
-connection before each workflow. Never bypass missing permissions.
+across environments. TEST has 44 by default and up to 47. LIVE starts with
+`capabilities` and `list_languages` and allows at most seven tools including the
+optional diagnostics, settings and audience tools below. Profiles, discovery,
+likes, chats, events and commerce are TEST-only over MCP, including reads.
+Use the application's REST client for actual member operations.
+
+When migrating, remove the API credential from the agent. If it previously had
+REST access, rotate the application’s API key and revoke its old version after
+the switch. Revoking the MCP credential alone cannot revoke REST access.
 
 | Task | Tools and limits |
 | --- | --- |
